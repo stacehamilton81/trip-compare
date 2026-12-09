@@ -95,6 +95,26 @@
   .empty{padding:40px 16px;text-align:center;color:var(--muted)}
   .empty b{display:block;color:var(--ink);margin-bottom:6px}
   footer{color:var(--dim);font-size:11.5px;text-align:center;padding:10px 16px 0}
+
+  /* self-catering stays */
+  .stays{margin:26px 0 6px}
+  .stays h2{font-size:17px;margin:0 0 2px}
+  .stays .lead{color:var(--muted);font-size:12.5px;margin:0 0 4px}
+  .stays .assume{color:var(--dim);font-size:11px;margin:0 0 12px}
+  .stay{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 12px}
+  .stay .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .stay h3{margin:0;font-size:15.5px}
+  .stay .loc{color:var(--muted);font-size:12px;margin-top:2px}
+  .stay .cad{font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap;text-align:right}
+  .stay .cad span{display:block;color:var(--dim);font-size:10.5px;font-weight:400}
+  .stay .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+  .stay .tag{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:11px;color:#cfdbd4}
+  .stay .tag.pr{border-color:rgba(122,211,165,.45);color:#c9ffe4}
+  .stay p{margin:0 0 10px;font-size:12.5px;color:#c6d2cb}
+  .stay .budget{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:9px;font-size:12.5px}
+  .stay .budget b{font-size:15px;color:var(--accent)}
+  .stay a{color:var(--muted);font-size:12px}
+
   @media(min-width:640px){ .facts{grid-template-columns:repeat(4,1fr)} }
 </style>
 </head>
@@ -850,6 +870,35 @@ const DATA = [
  }
 ];
 
+
+const STAYS = [
+ {id:"marea", name:"Casa Marea", loc:"Puerto Morelos", country:"Mexico", airport:"CUN",
+  beds:"3 bed · sleeps 6", pool:"Private pool", water:"40 m to the sand", town:"8 min walk to the pier and restaurants",
+  flightH:5.6, transfer:30, cad:220, note:"Booking direct with the owner, no platform fee. One street back from the sea, solar-heated pool, 300 Mbps.",
+  url:"https://marea-stays-mexico.base44.app/"},
+ {id:"akumalsunrise", name:"Akumal Sunrise", loc:"South Akumal", country:"Mexico", airport:"CUN",
+  beds:"2 bed · sleeps 6", pool:"Private rooftop infinity pool", water:"Beachfront, 5 min walk to the turtle bay", town:"Akumal village 2 miles",
+  flightH:5.6, transfer:70, cad:445, note:"Gated South Akumal, 2,500 sq ft, daily maid Mon–Sat, kayaks. Calm reef-protected bay.",
+  url:"https://www.villasofmexico.com/search/34"},
+ {id:"nikte", name:"Nikte Unit 5", loc:"Half Moon Bay, Akumal", country:"Mexico", airport:"CUN",
+  beds:"2 bed · sleeps 4", pool:"Beachfront shared pool", water:"On the sand, snorkel straight off the bay", town:"Akumal village on foot",
+  flightH:5.6, transfer:60, cad:451, note:"US$270/night plus 22% tax in mid season; $320 high season. Third-floor oceanfront terrace.",
+  url:"https://www.akumalmexico.com/property/nikte/nikte_unit_5"},
+ {id:"tortugaazul", name:"Tortuga Azul", loc:"Akumal", country:"Mexico", airport:"CUN",
+  beds:"2 bed", pool:"Private rooftop pool", water:"Beach access", town:"Akumal village short drive",
+  flightH:5.6, transfer:70, cad:280, note:"US$204.55/night. The value pick with a private pool instead of a shared one.",
+  url:"https://www.byowner.com/vacation-rentals/quintana-roo/akumal"},
+ {id:"akumalplunge", name:"Akumal townhouse, private plunge pool", loc:"Akumal", country:"Mexico", airport:"CUN",
+  beds:"2 bed · sleeps 5", pool:"Private plunge pool + BBQ", water:"10–12 min walk to the beach club", town:"Restaurants and market on site",
+  flightH:5.6, transfer:70, cad:177, note:"US$129/night, 4-night minimum. Cheapest way to get a private pool and a kitchen.",
+  url:"https://www.byowner.com/vacation-rentals-details/private-vacation-home/beautiful-akumal-two-bedroom-townhouse-with-private-plunge-pool-13703446"},
+ {id:"casamela", name:"Casa Mela", loc:"Uvita", country:"Costa Rica", airport:"SJO",
+  beds:"2 bed · sleeps 4", pool:"Private pool", water:"10 min walk to the Whale's Tail", town:"Restaurants and groceries on foot",
+  flightH:6.75, transfer:210, cad:205, note:"US$150/night low season, $199 high, $399 Christmas. The Costa Rica comparison — same money, 3.5 h transfer.",
+  url:"https://villascostarica.com/vacation-rentals/dominical/do-08/"}
+];
+const FIXED_CAD = {air:1240, car:450, food:660, extras:400}; // 7 nights, 2 people, flights 2 x C$620
+
 const FILTERS = [
   {key:"forest",  label:"Jungle / forest", type:"bool"},
   {key:"standalone", label:"Standalone unit", type:"bool"},
@@ -981,6 +1030,38 @@ function card(p){
   </article>`;
 }
 
+
+function stayCard(s){
+  const lodging = Math.round(s.cad*7);
+  const total = lodging + FIXED_CAD.air + FIXED_CAD.car + FIXED_CAD.food + FIXED_CAD.extras;
+  return `<article class="stay">
+    <div class="top">
+      <div><h3>${s.name}</h3><div class="loc">${s.loc} · ${s.country} · ${s.airport} · ${s.flightH} h flight, ${tr(s.transfer)} transfer</div></div>
+      <div class="cad">C$${s.cad}<span>per night</span></div>
+    </div>
+    <div class="tags">
+      <span class="tag">${s.beds}</span>
+      <span class="tag pr">${s.pool}</span>
+      <span class="tag">${s.water}</span>
+      <span class="tag">${s.town}</span>
+    </div>
+    <p>${s.note}</p>
+    <div class="budget"><span>7 nights, 2 people, all in</span><b>C$${total.toLocaleString()}</b></div>
+    <div style="margin-top:10px"><a href="${s.url}" target="_blank" rel="noopener">Listing →</a></div>
+  </article>`;
+}
+
+function renderStays(list){
+  const total = s => Math.round(s.cad*7) + FIXED_CAD.air + FIXED_CAD.car + FIXED_CAD.food + FIXED_CAD.extras;
+  const rows = [...STAYS].sort((a,b)=>total(a)-total(b));
+  list.insertAdjacentHTML("afterbegin", `<section class="stays">
+    <h2>Houses &amp; villas — cook your own</h2>
+    <p class="lead">Private pool, a kitchen, and water close by. Sorted cheapest first, all under C$7,500.</p>
+    <p class="assume">Estimate: 7 nights, 2 people. Flights C$1,240 (2 × C$620 return), car C$450, food C$660, extras C$400. Flights are live fares seen for YEG–CUN; car and food are planning estimates.</p>
+    ${rows.map(stayCard).join("")}
+  </section>`);
+}
+
 function wireGalleries(root){
   root.querySelectorAll("[data-gal]").forEach(g=>{
     const track = g.querySelector(".track");
@@ -1046,6 +1127,7 @@ function render(){
     };
   }
 
+  renderStays(list);
   wireGalleries(list);
   list.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{
     document.getElementById("m-"+b.dataset.open).classList.toggle("open");
