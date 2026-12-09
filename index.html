@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d0f0e" />
+<title>Where Next — trip shortlist</title>
+<style>
+  :root{
+    --bg:#0d0f0e; --card:#161a18; --card2:#1d2320; --line:#2a322e;
+    --ink:#f2f5f2; --muted:#9aa8a1; --dim:#6f7d76;
+    --accent:#7ad3a5; --accent-dim:#2f6b4f; --warn:#e0b366; --bad:#e07a6b;
+    --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.45}
+  body{padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
+  header{padding:18px 16px 10px}
+  h1{margin:0;font-size:22px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 14px}
+  .filters{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 82%,rgba(13,15,14,.86));padding:10px 0 8px}
+  .chiprow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+  .chiprow::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:8px 12px;font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer}
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:transparent;border:1px solid var(--dim)}
+  .chip.inc{border-color:var(--accent);background:rgba(122,211,165,.13);color:#d9ffe9}
+  .chip.inc .dot{background:var(--accent);border-color:var(--accent)}
+  .chip.exc{border-color:var(--bad);background:rgba(224,122,107,.13);color:#ffd9d4;text-decoration:line-through}
+  .chip.exc .dot{background:var(--bad);border-color:var(--bad)}
+  .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    color:var(--muted);font-size:12.5px;padding:2px 2px 6px}
+  .meta b{color:var(--ink);font-weight:600}
+  .meta button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+    padding:6px 10px;font-size:12px}
+  .hint{color:var(--dim);font-size:11.5px;padding:0 2px 8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0 0 14px}
+  .shot{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#1f2a25,#101512)}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .shot .fallback{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;
+    font-size:18px;font-weight:600;color:#d7e6dd;background:linear-gradient(135deg,#22312a,#0f1512)}
+  .badges{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+  .badge{background:rgba(10,13,11,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);
+    color:#eaf3ee;font-size:11px;padding:4px 8px;border-radius:999px}
+  .badge.ok{border-color:rgba(122,211,165,.5);color:#c9ffe4}
+  .badge.warn{border-color:rgba(224,179,102,.5);color:#ffe6b8}
+  .badge.bad{border-color:rgba(224,122,107,.5);color:#ffd3cc}
+  .body{padding:14px}
+  .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  h2{margin:0;font-size:17px;letter-spacing:-.01em}
+  .loc{color:var(--muted);font-size:13px;margin-top:2px}
+  .price{text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}
+  .price b{display:block;color:var(--ink);font-size:15px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .fact{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+  .fact .k{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+  .fact .v{font-size:13px;margin-top:3px}
+  .why{margin-top:12px;font-size:13.5px;color:#cfdbd4}
+  .more{max-height:0;overflow:hidden;transition:max-height .28s ease}
+  .more.open{max-height:640px}
+  .mrow{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+  .mrow:first-child{border-top:0}
+  .mrow .k{color:var(--dim);width:104px;flex:0 0 auto}
+  .mrow .v{color:#dbe6df}
+  .actions{display:flex;gap:8px;margin-top:12px}
+  .actions a,.actions button{flex:1;text-align:center;border-radius:12px;padding:10px;font-size:13px;
+    text-decoration:none;border:1px solid var(--line);background:var(--card2);color:var(--ink)}
+  .actions .pin.on{border-color:var(--accent);background:rgba(122,211,165,.14);color:#d6ffe9}
+  .empty{padding:40px 16px;text-align:center;color:var(--muted)}
+  .empty b{display:block;color:var(--ink);margin-bottom:6px}
+  footer{color:var(--dim);font-size:11.5px;text-align:center;padding:10px 16px 0}
+  @media(min-width:640px){ .facts{grid-template-columns:repeat(4,1fr)} }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Where next</h1>
+  <div class="sub">Shortlist for a quiet, forest-and-paths trip — swimmable water, walkable town, honest access times.</div>
+</header>
+
+<div class="wrap filters">
+  <div class="chiprow" id="chips"></div>
+  <div class="meta">
+    <span><b id="count">0</b> places match</span>
+    <span style="display:flex;gap:8px;align-items:center">
+      <select id="sort" aria-label="Sort" style="background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px">
+        <option value="fit">Best fit</option>
+        <option value="transfer">Shortest transfer</option>
+        <option value="price">Lowest price</option>
+        <option value="name">A–Z</option>
+      </select>
+      <button id="reset">Reset</button>
+    </span>
+  </div>
+  <div class="hint">Tap a filter once to require it, twice to exclude it.</div>
+</div>
+
+<main class="wrap" id="list"></main>
+<footer>Times and prices are the operator's published figures where available; anything marked “check” needs confirming for your dates.</footer>
+
+<script>
+const DATA = [
+ {
+  id:"playa-escondida", name:"Playa Escondida", loc:"Sayulita, Mexico", airport:"PVR",
+  img:"https://playa-escondida.com/image/map.jpg",
+  forest:true, standalone:true, paths:true, adults:true, shower:true, pool:true,
+  swim:"no", swimNote:"Rip currents reported — the beach is beautiful, the water is not the draw.",
+  town:"walkable", townNote:"Sayulita, 10 min by car/golf cart — walkable, busy surf town.",
+  flight:"Direct seasonal from YEG to Puerto Vallarta, then 45 min drive.",
+  direct:"seasonal", transfer:45,
+  price:null, priceNote:"Rate not captured",
+  why:"The reference point: standalone casitas scattered through jungle, paths to a private beach, adults-oriented and quiet.",
+  url:"https://playa-escondida.com/"
+ },
+ {
+  id:"caribbean-cabanas", name:"Caribbean Beach Cabanas", loc:"Placencia, Belize", airport:"BZE",
+  img:"http://static1.squarespace.com/static/5349815de4b0445373315309/t/5b8da9f1032be4d3b7e6410e/1536010739727/caribbean.jpg?format=1500w",
+  forest:false, standalone:true, paths:true, adults:true, shower:false, pool:true,
+  swim:"yes", swimNote:"Calm, reef-sheltered Caribbean straight off the sand.",
+  town:"walkable", townNote:"Right on the Placencia sidewalk — restaurants, bars, shops on foot.",
+  flight:"Fly to Belize City, then a 35 min hopper (or ~3 h drive).",
+  direct:"check", transfer:45,
+  price:239, priceNote:"From $239/night (published)",
+  why:"Best all-round access: adults-only cabanas on the sand, calm water, everything walkable. Palm-and-sand rather than deep forest.",
+  url:"https://www.caribbeanbeachcabanas.com/"
+ },
+ {
+  id:"ranguana", name:"Ranguana Lodge", loc:"Placencia, Belize", airport:"BZE",
+  img:"https://www.ranguanabelize.com/wp-content/uploads/2021/01/beachfront-02-1.jpg",
+  forest:false, standalone:true, paths:true, adults:false, shower:false, pool:false,
+  swim:"yes", swimNote:"Swim right offshore; calm Caribbean.",
+  town:"walkable", townNote:"In the heart of the village, 50 ft from the water.",
+  flight:"Belize City + 35 min hopper, or ~3 h drive.",
+  direct:"check", transfer:45,
+  price:null, priceNote:"Rate not captured",
+  why:"Five private cabanas in a tropical garden, village location, no resort machinery.",
+  url:"https://www.ranguanabelize.com/"
+ },
+ {
+  id:"dragonfly", name:"Dragonfly Beach Retreat", loc:"Punta Uva, Costa Rica", airport:"SJO",
+  img:"https://static.wixstatic.com/media/11e224_e0511e6e5f1d4fc58aea6596adb60674~mv2.jpg/v1/fill/w_1200,h_630,al_c,q_80,enc_auto/home-hero-beach.jpg",
+  forest:true, standalone:true, paths:true, adults:true, shower:false, pool:true,
+  swim:"yes", swimNote:"Reef out front; the calm swimming spot is ~200 m down the beach.",
+  town:"short", townNote:"Puerto Viejo 15 min by tuk-tuk; village walkable but petty crime is a known issue.",
+  flight:"San José, then 4–6 h by road (or domestic hop).",
+  direct:"seasonal", transfer:270,
+  price:220, priceNote:"From $220/night (published)",
+  why:"Seven casitas, adults-only, pool, rainforest to the sand — the closest forest feel that still has genuinely calm water.",
+  url:"https://www.dragonflybeachretreats.com/"
+ },
+ {
+  id:"treehouse", name:"Tree House Lodge", loc:"Punta Uva, Costa Rica", airport:"SJO",
+  img:"https://www.costaricatreehouse.com/en/lodge/opengraph-image/og?42fade8c26af6c42",
+  forest:true, standalone:true, paths:true, adults:false, shower:false, pool:false,
+  swim:"yes", swimNote:"300 m of bay shoreline; one of the safest swims on the Caribbean coast.",
+  town:"short", townNote:"Puerto Viejo 8 min by car; short side roads to the beach.",
+  flight:"San José, then 4–5 h by road.",
+  direct:"seasonal", transfer:270,
+  price:null, priceNote:"Rate not captured",
+  why:"Seven houses on ten acres, private gated path to the sand, no road to cross. The most 'compound in the jungle' option.",
+  url:"https://www.costaricatreehouse.com/"
+ },
+ {
+  id:"awa", name:"awā Beachfront Hotel", loc:"Punta Uva, Costa Rica", airport:"SJO",
+  img:"",
+  forest:true, standalone:true, paths:true, adults:true, shower:true, pool:false,
+  swim:"partial", swimNote:"Beachfront, but guests report the waves can be rough; no pool as a fallback.",
+  town:"short", townNote:"Punta Uva quiet end; Puerto Viejo 15 min.",
+  flight:"San José, then 4–6 h by road.",
+  direct:"seasonal", transfer:270,
+  price:null, priceNote:"Rate not captured",
+  why:"Secluded jungle suites with private outdoor showers and decks — very private, but the swim is the weak point.",
+  url:"https://awabeach.com/"
+ },
+ {
+  id:"korrigan", name:"Korrigan Lodge", loc:"Punta Uva, Costa Rica", airport:"SJO",
+  img:"",
+  forest:true, standalone:true, paths:true, adults:false, shower:false, pool:false,
+  swim:"yes", swimNote:"400 m to Playa Arrecife; reef and calm bay nearby.",
+  town:"short", townNote:"Puerto Viejo 15 min; Manzanillo close.",
+  flight:"San José, then 4–6 h by road.",
+  direct:"seasonal", transfer:270,
+  price:85, priceNote:"$85–115/night (published range)",
+  why:"Four octagonal bungalows in the wildlife refuge, winding paths, hammock porches. Simple, cheap, very quiet.",
+  url:"https://www.korriganlodge.com/"
+ },
+ {
+  id:"pachamama", name:"Pachamama Jungle River Lodge", loc:"Punta Uva, Costa Rica", airport:"SJO",
+  img:"",
+  forest:true, standalone:true, paths:true, adults:false, shower:false, pool:false,
+  swim:"yes", swimNote:"300 m to the beach at the river mouth; described as ideal for swimming.",
+  town:"short", townNote:"Punta Uva strip; Puerto Viejo 15 min.",
+  flight:"San José, then 4–6 h by road.",
+  direct:"seasonal", transfer:270,
+  price:95, priceNote:"$95–180/night (published range)",
+  why:"Casitas in a lush garden on a jungle river, private terraces, breakfast on your own porch.",
+  url:"https://www.pachamamacaribe.com/"
+ },
+ {
+  id:"laparios", name:"Lapa Rios", loc:"Osa Peninsula, Costa Rica", airport:"SJO",
+  img:"",
+  forest:true, standalone:true, paths:true, adults:false, shower:true, pool:true,
+  swim:"caution", swimNote:"Pacific beaches below the lodge — beautiful, but currents make swimming a judgement call.",
+  town:"far", townNote:"Puerto Jiménez 30–40 min; no walkable town.",
+  flight:"San José + 45 min domestic flight, or 5–6 h drive.",
+  direct:"seasonal", transfer:300,
+  price:null, priceNote:"Rate not captured",
+  why:"The purest rainforest version: 17 bungalows on paths, outdoor showers, no TVs or Wi-Fi. Fails the swim-and-town test.",
+  url:"https://www.laparios.com/"
+ },
+ {
+  id:"oxygen", name:"Oxygen Jungle Villas", loc:"Uvita, Costa Rica", airport:"SJO",
+  img:"",
+  forest:true, standalone:true, paths:true, adults:true, shower:true, pool:true,
+  swim:"no", swimNote:"No beach at the property — Uvita is a 20 min drive.",
+  town:"short", townNote:"Uvita 20 min; small town, walkable core.",
+  flight:"San José, then ~3.5 h drive.",
+  direct:"seasonal", transfer:210,
+  price:null, priceNote:"Rate not captured",
+  why:"Twelve glass-fronted villas, adults-only, rain showers, wildlife from the deck. Jungle first, beach second.",
+  url:"https://www.oxygenjunglevillas.com/"
+ },
+ {
+  id:"jungleriver", name:"Jungle River Resort", loc:"Ojochal, Costa Rica", airport:"SJO",
+  img:"https://eadn-wc04-13955018.nxedge.io/wp-content/uploads/2026/04/Tropical-sunset-by-the-pool-1024x683.png",
+  forest:true, standalone:true, paths:true, adults:true, shower:true, pool:true,
+  swim:"partial", swimNote:"River pools and waterfalls on site; the beach is a short drive, not at the door.",
+  town:"short", townNote:"Ojochal 5–10 min; a strip of restaurants rather than a town centre.",
+  flight:"San José, then ~3.5 h drive.",
+  direct:"seasonal", transfer:210,
+  price:null, priceNote:"Rate not captured",
+  why:"Adults-only cabañas on a raised boardwalk over the rainforest, riverside spa. Forest and privacy, not a swim beach.",
+  url:"https://jungleriverresort.com/"
+ },
+ {
+  id:"bardo", name:"Hotel Bardo", loc:"Tulum, Mexico", airport:"CUN",
+  img:"https://www.hotelbardo.com/_thumb/800x0/banery/Bardowka/hotel_2mb.jpg",
+  forest:true, standalone:true, paths:true, adults:true, shower:true, pool:true,
+  swim:"partial", swimNote:"Beach is a 20 min taxi; sargassum is a real risk June–October.",
+  town:"walkable", townNote:"10 min walk to downtown Tulum — walkable, but hot and spread out.",
+  flight:"Direct from YEG to Cancún, then 1.5–2 h drive.",
+  direct:"yes", transfer:105,
+  price:null, priceNote:"Rate not captured",
+  why:"Separate casitas with private plunge pools and outdoor showers, adults-only, jungle setting. Beach access is the compromise.",
+  url:"https://www.hotelbardo.com/"
+ },
+ {
+  id:"olasverdes", name:"Olas Verdes", loc:"Nosara, Costa Rica", airport:"LIR",
+  img:"https://www.olasverdeshotel.com/wp-content/uploads/2026/06/Explore-IMG_3595-1920-x-1280-768x512.webp",
+  forest:true, standalone:false, paths:true, adults:false, shower:true, pool:true,
+  swim:"partial", swimNote:"Guiones is a surf break; Playa Pelada is the calmer swim.",
+  town:"walkable", townNote:"5 min jungle path to the beach, restaurants and shops walkable.",
+  flight:"Direct seasonal to Liberia, then 2.5 h drive.",
+  direct:"seasonal", transfer:150,
+  price:null, priceNote:"Rate not captured",
+  why:"Jungle path to the beach, walkable Guiones, safe and easy. Great town feel; the water is surf, not calm.",
+  url:"https://www.olasverdeshotel.com/"
+ },
+ {
+  id:"keemala", name:"Keemala", loc:"Phuket, Thailand", airport:"HKT",
+  img:"",
+  forest:true, standalone:true, paths:true, adults:false, shower:true, pool:true,
+  swim:"no", swimNote:"No beach at the property; Kamala beach is a drive away.",
+  town:"short", townNote:"Kamala 10 min; Patong 25 min.",
+  flight:"Connecting from YEG, 20 h+ total.",
+  direct:"no", transfer:40,
+  price:null, priceNote:"Rate not captured",
+  why:"Villas linked by jungle walkways with private pools — visually spectacular, but the longest haul and no swimmable water on site.",
+  url:"https://www.keemala.com/"
+ }
+];
+
+const FILTERS = [
+  {key:"forest",  label:"Jungle / forest", type:"bool"},
+  {key:"standalone", label:"Standalone unit", type:"bool"},
+  {key:"paths",   label:"Paths, not corridors", type:"bool"},
+  {key:"adults",  label:"Adults-only", type:"bool"},
+  {key:"shower",  label:"Outdoor shower", type:"bool"},
+  {key:"pool",    label:"Pool", type:"bool"},
+  {key:"swim",    label:"Swimmable at property", type:"enum", good:["yes"]},
+  {key:"town",    label:"Walkable town", type:"enum", good:["walkable"]},
+  {key:"direct",  label:"Direct flight", type:"enum", good:["yes","seasonal"]},
+  {key:"transfer",label:"Transfer ≤ 1 h", type:"num", max:60}
+];
+
+const state = {}; // key -> 'inc' | 'exc'
+const pinned = new Set(JSON.parse(localStorage.getItem("wn_pins")||"[]"));
+
+function tri(key){
+  const cur = state[key];
+  if(!cur) state[key]="inc";
+  else if(cur==="inc") state[key]="exc";
+  else delete state[key];
+  render();
+}
+
+function matches(p){
+  for(const f of FILTERS){
+    const s = state[f.key]; if(!s) continue;
+    let ok;
+    if(f.type==="bool") ok = !!p[f.key];
+    else if(f.type==="enum") ok = f.good.includes(p[f.key]);
+    else ok = p[f.key] <= f.max;
+    if(s==="inc" && !ok) return false;
+    if(s==="exc" && ok) return false;
+  }
+  return true;
+}
+
+function fitScore(p){
+  let s=0;
+  if(p.forest)s+=3; if(p.standalone)s+=2; if(p.paths)s+=2; if(p.adults)s+=1;
+  if(p.swim==="yes")s+=3; if(p.swim==="partial")s+=1;
+  if(p.town==="walkable")s+=3; if(p.town==="short")s+=1;
+  if(p.direct==="yes")s+=2; if(p.direct==="seasonal")s+=1;
+  if(p.transfer!=null){ if(p.transfer<=60)s+=2; else if(p.transfer<=150)s+=1; }
+  return s;
+}
+
+const LABEL = {yes:"Yes", partial:"Partly", no:"No", caution:"Caution", walkable:"Walkable", short:"Short drive", far:"Far", seasonal:"Seasonal direct", check:"Check", direct:"Direct", missing:"—"};
+const SWIMBADGE = {yes:["ok","Swimmable"], partial:["warn","Swim: compromise"], caution:["warn","Swim: caution"], no:["bad","Not swimmable"]};
+
+function fact(k,v){ return `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div></div>`; }
+
+function card(p){
+  const swim = SWIMBADGE[p.swim]||["warn","Unknown"];
+  const town = p.town==="walkable" ? ["ok","Walkable town"] : p.town==="short" ? ["warn","Town: short drive"] : ["bad","No town"];
+  const tr = p.transfer==null ? "—" : p.transfer<60 ? p.transfer+" min" : (Math.round(p.transfer/6)/10)+" h";
+  const img = p.img ? `<img src="${p.img}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="fallback" style="display:none">${p.name}</div>` : `<div class="fallback">${p.name}</div>`;
+  const price = p.price ? `<b>$${p.price}</b>from / night` : `<b>—</b>${p.priceNote||"check rate"}`;
+  return `<article class="card" data-id="${p.id}">
+    <div class="shot">${img}<div class="badges">
+      <span class="badge ${swim[0]}">${swim[1]}</span>
+      <span class="badge ${town[0]}">${town[1]}</span>
+      ${p.forest?'<span class="badge">Jungle</span>':''}
+      ${p.adults?'<span class="badge">Adults-only</span>':''}
+    </div></div>
+    <div class="body">
+      <div class="top">
+        <div><h2>${p.name}</h2><div class="loc">${p.loc} · ${p.airport}</div></div>
+        <div class="price">${price}</div>
+      </div>
+      <div class="facts">
+        ${fact("Flight", LABEL[p.direct]||p.direct||"—")}
+        ${fact("Transfer", tr)}
+        ${fact("Swim", LABEL[p.swim]||"—")}
+        ${fact("Town", LABEL[p.town]||"—")}
+      </div>
+      <div class="why">${p.why}</div>
+      <div class="more" id="m-${p.id}">
+        <div class="mrow"><div class="k">Getting there</div><div class="v">${p.flight}</div></div>
+        <div class="mrow"><div class="k">Water</div><div class="v">${p.swimNote}</div></div>
+        <div class="mrow"><div class="k">Town</div><div class="v">${p.townNote}</div></div>
+        <div class="mrow"><div class="k">Price</div><div class="v">${p.priceNote}${p.price?"":" — confirm for your dates"}</div></div>
+      </div>
+      <div class="actions">
+        <button class="pin ${pinned.has(p.id)?"on":""}" data-pin="${p.id}">${pinned.has(p.id)?"Shortlisted":"Shortlist"}</button>
+        <button data-open="${p.id}">Details</button>
+        <a href="${p.url}" target="_blank" rel="noopener">Site</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const chips = document.getElementById("chips");
+  chips.innerHTML = FILTERS.map(f=>{
+    const s = state[f.key]||"";
+    return `<button class="chip ${s}" data-f="${f.key}"><span class="dot"></span>${f.label}</button>`;
+  }).join("");
+  chips.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>tri(b.dataset.f));
+
+  const sort = document.getElementById("sort").value;
+  let rows = DATA.filter(matches);
+  if(sort==="fit") rows.sort((a,b)=>fitScore(b)-fitScore(a));
+  if(sort==="transfer") rows.sort((a,b)=>(a.transfer??9999)-(b.transfer??9999));
+  if(sort==="price") rows.sort((a,b)=>(a.price??99999)-(b.price??99999));
+  if(sort==="name") rows.sort((a,b)=>a.name.localeCompare(b.name));
+
+  document.getElementById("count").textContent = rows.length;
+  const list = document.getElementById("list");
+  list.innerHTML = rows.length ? rows.map(card).join("") :
+    `<div class="empty"><b>Nothing fits every condition</b>Try relaxing the most recent filter — transfer time and swimmable water together eliminate the most.</div>`;
+
+  list.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{
+    document.getElementById("m-"+b.dataset.open).classList.toggle("open");
+  });
+  list.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.pin;
+    pinned.has(id)?pinned.delete(id):pinned.add(id);
+    localStorage.setItem("wn_pins",JSON.stringify([...pinned]));
+    render();
+  });
+}
+
+document.getElementById("sort").onchange=render;
+document.getElementById("reset").onclick=()=>{ for(const k in state) delete state[k]; render(); };
+render();
+</script>
+</body>
+</html>
