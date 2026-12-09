@@ -116,10 +116,17 @@
         <option value="price">Lowest price</option>
         <option value="name">A–Z</option>
       </select>
+      <select id="units" aria-label="Units">
+        <option value="0">Any size</option>
+        <option value="5">≤ 5 units</option>
+        <option value="10">≤ 10 units</option>
+        <option value="20">≤ 20 units</option>
+        <option value="40">≤ 40 units</option>
+      </select>
       <button id="reset">Reset</button>
     </span>
   </div>
-  <div class="hint">Tap a filter once to require it, twice to exclude it. Swipe photos left and right. Excluded places never return.</div>
+  <div class="hint">Tap a filter once to require it, twice to exclude it. Swipe photos left and right. Excluded places never return. Filter by property size too.</div>
 </div>
 
 <main class="wrap" id="list"></main>
@@ -155,7 +162,8 @@ const DATA = [
   "price": null,
   "priceNote": "Rate not captured",
   "why": "The reference point: standalone casitas scattered through jungle, paths to a private beach, adults-oriented and quiet.",
-  "url": "https://playa-escondida.com/"
+  "url": "https://playa-escondida.com/",
+  "units": 32
  },
  {
   "id": "caribbean-cabanas",
@@ -182,7 +190,8 @@ const DATA = [
   "price": 239,
   "priceNote": "From $239/night (published)",
   "why": "Best all-round access: adults-only cabanas on the sand, calm water, everything walkable. Palm-and-sand rather than deep forest.",
-  "url": "https://www.caribbeanbeachcabanas.com/"
+  "url": "https://www.caribbeanbeachcabanas.com/",
+  "units": null
  },
  {
   "id": "ranguana",
@@ -213,7 +222,8 @@ const DATA = [
   "price": null,
   "priceNote": "Rate not captured",
   "why": "Five private cabanas in a tropical garden, village location, no resort machinery.",
-  "url": "https://www.ranguanabelize.com/"
+  "url": "https://www.ranguanabelize.com/",
+  "units": 5
  },
  {
   "id": "dragonfly",
@@ -244,7 +254,8 @@ const DATA = [
   "price": 220,
   "priceNote": "From $220/night (published)",
   "why": "Seven casitas, adults-only, pool, rainforest to the sand — the closest forest feel that still has genuinely calm water.",
-  "url": "https://www.dragonflybeachretreats.com/"
+  "url": "https://www.dragonflybeachretreats.com/",
+  "units": 7
  },
  {
   "id": "treehouse",
@@ -274,7 +285,8 @@ const DATA = [
   "price": null,
   "priceNote": "Rate not captured",
   "why": "Seven houses on ten acres, private gated path to the sand, no road to cross. The most 'compound in the jungle' option.",
-  "url": "https://www.costaricatreehouse.com/"
+  "url": "https://www.costaricatreehouse.com/",
+  "units": 7
  },
  {
   "id": "awa",
@@ -305,7 +317,8 @@ const DATA = [
   "price": null,
   "priceNote": "Rate not captured",
   "why": "Secluded jungle suites with private outdoor showers and decks — very private, but the swim is the weak point.",
-  "url": "https://awabeach.com/"
+  "url": "https://awabeach.com/",
+  "units": null
  },
  {
   "id": "korrigan",
@@ -330,7 +343,8 @@ const DATA = [
   "price": 85,
   "priceNote": "$85–115/night (published range)",
   "why": "Four octagonal bungalows in the wildlife refuge, winding paths, hammock porches. Simple, cheap, very quiet.",
-  "url": "https://www.korriganlodge.com/"
+  "url": "https://www.korriganlodge.com/",
+  "units": 4
  },
  {
   "id": "pachamama",
@@ -355,7 +369,8 @@ const DATA = [
   "price": 95,
   "priceNote": "$95–180/night (published range)",
   "why": "Casitas in a lush garden on a jungle river, private terraces, breakfast on your own porch.",
-  "url": "https://www.pachamamacaribe.com/"
+  "url": "https://www.pachamamacaribe.com/",
+  "units": null
  },
  {
   "id": "laparios",
@@ -386,7 +401,8 @@ const DATA = [
   "price": null,
   "priceNote": "Rate not captured",
   "why": "The purest rainforest version: 17 bungalows on paths, outdoor showers, no TVs or Wi-Fi. Fails the swim-and-town test.",
-  "url": "https://www.laparios.com/"
+  "url": "https://www.laparios.com/",
+  "units": 17
  },
  {
   "id": "oxygen",
@@ -417,7 +433,8 @@ const DATA = [
   "price": null,
   "priceNote": "Rate not captured",
   "why": "Twelve glass-fronted villas, adults-only, rain showers, wildlife from the deck. Jungle first, beach second.",
-  "url": "https://www.oxygenjunglevillas.com/"
+  "url": "https://www.oxygenjunglevillas.com/",
+  "units": 12
  },
  {
   "id": "jungleriver",
@@ -448,7 +465,8 @@ const DATA = [
   "price": null,
   "priceNote": "Rate not captured",
   "why": "Adults-only cabañas on a raised boardwalk over the rainforest, riverside spa. Forest and privacy, not a swim beach.",
-  "url": "https://jungleriverresort.com/"
+  "url": "https://jungleriverresort.com/",
+  "units": null
  },
  {
   "id": "bardo",
@@ -479,7 +497,8 @@ const DATA = [
   "price": null,
   "priceNote": "Rate not captured",
   "why": "Separate casitas with private plunge pools and outdoor showers, adults-only, jungle setting. Beach access is the compromise.",
-  "url": "https://www.hotelbardo.com/"
+  "url": "https://www.hotelbardo.com/",
+  "units": null
  },
  {
   "id": "olasverdes",
@@ -508,7 +527,8 @@ const DATA = [
   "price": null,
   "priceNote": "Rate not captured",
   "why": "Jungle path to the beach, walkable Guiones, safe and easy. Great town feel; the water is surf, not calm.",
-  "url": "https://www.olasverdeshotel.com/"
+  "url": "https://www.olasverdeshotel.com/",
+  "units": 11
  },
  {
   "id": "keemala",
@@ -537,7 +557,150 @@ const DATA = [
   "price": null,
   "priceNote": "Rate not captured",
   "why": "Villas linked by jungle walkways with private pools — visually spectacular, but the longest haul and no swimmable water on site.",
-  "url": "https://www.keemala.com/"
+  "url": "https://www.keemala.com/",
+  "units": 38
+ },
+ {
+  "id": "sota",
+  "name": "SOTA Human Space",
+  "loc": "Puerto Morelos",
+  "country": "Mexico",
+  "airport": "CUN",
+  "photos": [
+   "https://static.tildacdn.com/tild6364-6533-4466-a332-633238626664/collage_monstera.webp",
+   "https://static.tildacdn.com/tild3338-6131-4461-b336-393233623538/collage_banana_leaf.webp",
+   "https://static.tildacdn.com/tild6239-3563-4165-b236-396437333431/collage_palm_1.webp",
+   "https://static.tildacdn.com/tild3038-6536-4234-b665-323861346136/collage_palm_veer.webp",
+   "https://static.tildacdn.com/tild3266-3137-4364-a264-636534323832/collage_palm_2.webp"
+  ],
+  "forest": true,
+  "standalone": true,
+  "paths": true,
+  "adults": true,
+  "shower": false,
+  "pool": true,
+  "units": 7,
+  "swim": "partial",
+  "swimNote": "No ocean at the property — a cenote and a bio-pool instead; the beach is 20 min away.",
+  "town": "short",
+  "townNote": "Puerto Morelos 20 min; the town itself is walkable and calm.",
+  "flightH": 5.6,
+  "flightNote": "Direct from YEG to Cancún, then ~35 min drive",
+  "transfer": 35,
+  "price": null,
+  "priceNote": "Rate not captured",
+  "why": "Seven glass villas in the jungle with a heart-shaped cenote and ceremonial temple. Forest and privacy, but swim-in-a-cenote rather than sea.",
+  "url": "https://sotaspace.mx/"
+ },
+ {
+  "id": "nuuku",
+  "name": "Nuuku",
+  "loc": "Puerto Morelos",
+  "country": "Mexico",
+  "airport": "CUN",
+  "photos": [],
+  "forest": true,
+  "standalone": true,
+  "paths": true,
+  "adults": true,
+  "shower": true,
+  "pool": true,
+  "units": 6,
+  "swim": "partial",
+  "swimNote": "Private cenote and pool on site; the sea is a 20 min drive and a car is needed.",
+  "town": "short",
+  "townNote": "Puerto Morelos 20 min — walkable town once you're there.",
+  "flightH": 5.6,
+  "flightNote": "Direct from YEG to Cancún, then ~40 min drive",
+  "transfer": 40,
+  "price": null,
+  "priceNote": "Rate not captured",
+  "why": "Six Mayan villas on four hectares with a private cenote, adults-only. Deep jungle quiet, no beach at the door.",
+  "url": "https://www.nuuku.mx/"
+ },
+ {
+  "id": "hopkinsinn",
+  "name": "Hopkins Inn",
+  "loc": "Hopkins",
+  "country": "Belize",
+  "airport": "BZE",
+  "photos": [],
+  "forest": false,
+  "standalone": true,
+  "paths": true,
+  "adults": false,
+  "shower": false,
+  "pool": false,
+  "units": 4,
+  "swim": "yes",
+  "swimNote": "Calm Caribbean in front of the cabanas; reef-protected village beach.",
+  "town": "walkable",
+  "townNote": "In the heart of Hopkins village — restaurants, bars and drumming schools on foot.",
+  "flightH": 6.3,
+  "flightNote": "Seasonal direct to Belize City, then ~2 h shuttle (or Dangriga flight + 30 min)",
+  "transfer": 120,
+  "price": 120,
+  "priceNote": "$120–185/night (published)",
+  "why": "Four beach cabanas in a Garifuna village — walkable town and calm water, with jungle day trips inland.",
+  "url": "https://www.hopkinsinn.bz/"
+ },
+ {
+  "id": "freshwater",
+  "name": "Freshwater Creek Cabanas",
+  "loc": "Hopkins",
+  "country": "Belize",
+  "airport": "BZE",
+  "photos": [
+   "https://static.wixstatic.com/media/d57723_d238568a590c46b7bb909f8782d9194f~mv2.jpg/v1/fill/w_966,h_640,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/896bb2_febfc51e64124dc89ba5817adefe8251~mv2.jpg",
+   "https://static.wixstatic.com/media/896bb2_776a697a82e04f79aa6bf067e3e1c121~mv2.jpg/v1/fill/w_966,h_640,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/DSC_4865_JPG.jpg",
+   "https://static.wixstatic.com/media/896bb2_3585551d0e874ec7bb1be3cbe22f1784~mv2.png/v1/fill/w_966,h_640,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Sunlit%20Blue%20Porch%20with%20Lush%20Greenery.png",
+   "https://static.wixstatic.com/media/896bb2_6e8b308dc8a44c669efab6147b37fbb5~mv2.jpg/v1/fill/w_966,h_640,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/DSC_4637_JPG.jpg",
+   "https://static.wixstatic.com/media/896bb2_27e9b026c33247a1ac8d7fce4cc8dcdc~mv2.jpg/v1/fill/w_966,h_640,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/DSC_4616_JPG.jpg"
+  ],
+  "forest": true,
+  "standalone": true,
+  "paths": true,
+  "adults": false,
+  "shower": false,
+  "pool": false,
+  "units": 5,
+  "swim": "partial",
+  "swimNote": "Creekside, not beachfront; the calm village beach is a 5 min drive.",
+  "town": "short",
+  "townNote": "Hopkins village 5 min by car — walkable once there.",
+  "flightH": 6.3,
+  "flightNote": "Seasonal direct to Belize City, then ~2 h shuttle",
+  "transfer": 120,
+  "price": null,
+  "priceNote": "Rate not captured",
+  "why": "Five cabins in the jungle by a creek, minutes from a walkable village and calm water. Forest feel with town access by car.",
+  "url": "https://www.freshwatercreekcabanas.com/accommodations"
+ },
+ {
+  "id": "gecko",
+  "name": "El Pequeño Gecko Verde",
+  "loc": "Sámara",
+  "country": "Costa Rica",
+  "airport": "LIR",
+  "photos": [],
+  "forest": true,
+  "standalone": true,
+  "paths": true,
+  "adults": false,
+  "shower": false,
+  "pool": true,
+  "units": null,
+  "swim": "yes",
+  "swimNote": "Sámara's cove is reef-sheltered and calm — the best swimming town on this coast.",
+  "town": "short",
+  "townNote": "Sámara town 5 min by car; downtown is walkable and safe.",
+  "flightH": 6.75,
+  "flightNote": "Seasonal direct to Liberia, then ~2 h drive",
+  "transfer": 120,
+  "price": null,
+  "priceNote": "Rate not captured",
+  "why": "Bungalows and villas in a jungle garden with a pool, a short hop from a calm bay and a genuinely walkable town.",
+  "url": "https://elpequenogeckoverde.com/"
  }
 ];
 
@@ -642,7 +805,7 @@ function card(p){
     <div class="body">
       <div class="top">
         <div><h2>${p.name}</h2>
-          <div class="loc">${p.loc}, <span class="country">${p.country}</span> · ${p.airport}</div></div>
+          <div class="loc">${p.loc}, <span class="country">${p.country}</span> · ${p.airport}${p.units?` · ${p.units} units`:""}</div></div>
         <div class="price">${price}</div>
       </div>
       <div class="facts">
@@ -655,6 +818,7 @@ function card(p){
       <div class="more" id="m-${p.id}">
         <div class="mrow"><div class="k">Getting there</div><div class="v">${p.flightNote}. ${tr(p.transfer)} transfer.</div></div>
         <div class="mrow"><div class="k">Door to door</div><div class="v">≈ ${door(p)} from Edmonton, including a 2 h airport buffer.</div></div>
+        <div class="mrow"><div class="k">Size</div><div class="v">${p.units?p.units+" units":'Unit count not published'}</div></div>
         <div class="mrow"><div class="k">Water</div><div class="v">${p.swimNote}</div></div>
         <div class="mrow"><div class="k">Town</div><div class="v">${p.townNote}</div></div>
         <div class="mrow"><div class="k">Price</div><div class="v">${p.priceNote}${p.price?"":" — confirm for your dates"}</div></div>
@@ -701,7 +865,8 @@ function render(){
   chips.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>tri(b.dataset.f));
 
   const sort = document.getElementById("sort").value;
-  let rows = DATA.filter(p=>!excluded.has(p.id) && matches(p));
+  const unitCap = parseInt(document.getElementById("units").value||"0",10);
+  let rows = DATA.filter(p=>!excluded.has(p.id) && matches(p) && (!unitCap || (p.units!=null && p.units<=unitCap)));
   if(sort==="fit") rows.sort((a,b)=>fitScore(b)-fitScore(a));
   if(sort==="transfer") rows.sort((a,b)=>(a.transfer??9999)-(b.transfer??9999));
   if(sort==="flight") rows.sort((a,b)=>(a.flightH??999)-(b.flightH??999));
@@ -750,6 +915,7 @@ function render(){
 }
 
 document.getElementById("sort").onchange=render;
+document.getElementById("units").onchange=render;
 document.getElementById("reset").onclick=()=>{ for(const k in state) delete state[k]; render(); };
 render();
 </script>
