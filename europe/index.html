@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0b">
+<title>Two Weeks, Two Countries — a beer and beach timeline</title>
+<meta name="description" content="Fourteen days through the Netherlands and Belgium: Amsterdam, Texel, Bruges, Brussels and Zeeland, with breweries and places to stay at every stop.">
+<style>
+:root{
+  --bg:#0b0c0b; --panel:#121513; --panel2:#171b18; --line:#262c28;
+  --ink:#f4f1ea; --sand:#e2bd8f; --sand-dim:#b9946a; --sage:#9db8a4; --muted:#9ba49e; --dim:#6d766f;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;
+  background-image:radial-gradient(1200px 600px at 50% -10%,rgba(226,189,143,.07),transparent 60%);}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+
+/* progress */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--sand),var(--sage));z-index:60;transition:width .1s linear}
+
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;padding:0 0 42px}
+.hero .bg{position:absolute;inset:0;z-index:0}
+.hero .bg img{object-position:center 55%;filter:saturate(.9) brightness(.62)}
+.hero .veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,12,11,.55) 0%,rgba(11,12,11,.15) 35%,rgba(11,12,11,.92) 88%)}
+.hero .inner{position:relative;z-index:2;width:100%}
+.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--sand);margin:0 0 14px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,9vw,78px);line-height:.98;letter-spacing:-.02em;margin:0 0 14px}
+h1 em{font-style:italic;color:var(--sand)}
+.hero p.dek{color:#d8d3c9;font-size:16px;max-width:34ch;margin:0 0 22px}
+.route{display:flex;flex-wrap:wrap;gap:8px 10px;font-size:11.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.route span{white-space:nowrap}
+.route i{color:var(--sand);font-style:normal}
+
+/* timeline */
+.timeline{position:relative;padding:36px 0 40px}
+.rail{position:absolute;left:19px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--line) 6%,var(--line) 94%,transparent)}
+@media(min-width:820px){.rail{left:50%}}
+.stop{position:relative;padding:0 0 54px 44px}
+@media(min-width:820px){.stop{padding:0 0 70px 0;width:calc(50% - 30px)}
+  .stop:nth-child(odd){margin-left:auto;padding-left:46px}
+  .stop:nth-child(even){margin-right:auto;padding-right:46px;text-align:left}
+}
+.dot{position:absolute;left:14px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--bg);
+  border:1px solid var(--sand);box-shadow:0 0 0 6px var(--bg);z-index:2}
+@media(min-width:820px){
+  .stop:nth-child(odd) .dot{left:-5px}
+  .stop:nth-child(even) .dot{right:-5px;left:auto}
+}
+.stop-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.num{font-family:var(--serif);font-size:13px;color:var(--sand-dim);letter-spacing:.18em;padding-top:6px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,5.5vw,38px);line-height:1.05;margin:0;letter-spacing:-.01em}
+.where{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 0}
+.nights{color:var(--sand);border-left:1px solid var(--sand-dim);padding-left:8px;margin-left:8px}
+.sub{font-family:var(--serif);font-style:italic;color:var(--sand);font-size:17px;margin:2px 0 16px}
+.lede{color:#cfd5cf;font-size:15px;margin:16px 0 20px;max-width:62ch}
+
+/* travel */
+.travel{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.travel .tmode{font-size:18px;line-height:1.2}
+.travel b{display:block;font-size:13px;letter-spacing:.02em}
+.travel span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+
+/* gallery */
+.gallery{display:grid;gap:6px;margin:14px 0 8px;border-radius:16px;overflow:hidden}
+.g6{grid-template-columns:1.55fr 1fr;grid-template-rows:repeat(3,88px)}
+.g4{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,110px)}
+.g3{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,104px)}
+.ph{position:relative;margin:0;overflow:hidden;background:var(--panel2);cursor:zoom-in}
+.ph img{transition:transform .6s ease, filter .6s ease}
+.ph:hover img{transform:scale(1.03);filter:brightness(1.05)}
+.g6 .p1{grid-row:span 3}
+.g3 .p1{grid-row:span 2}
+
+/* panels */
+.cols{display:grid;gap:12px;margin-top:18px}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 8px}
+.panel h3{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sand);margin:0 0 12px;font-weight:600}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:0 0 12px;border-bottom:1px dashed rgba(255,255,255,.07);margin-bottom:12px}
+.list li:last-child{border:0;margin-bottom:6px}
+.list b{display:block;font-size:14px;font-weight:600;letter-spacing:.01em}
+.list span{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* outro */
+.outro{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--muted);font-size:13px}
+.outro b{color:var(--ink)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0 0;font-size:12.5px;color:var(--muted)}
+.note b{color:var(--sand)}
+
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(6,7,6,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:8px}
+#lb button{position:absolute;top:14px;right:16px;background:none;border:1px solid rgba(255,255,255,.3);
+  color:#fff;border-radius:50%;width:38px;height:38px;font-size:18px;line-height:1}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="hero">
+  <div class="bg"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_01.jpg/1920px-Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Bruges canal at dusk" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_01.jpg/1920px-Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></div>
+  <div class="veil"></div>
+  <div class="inner wrap">
+    <p class="kicker">Fourteen nights · September</p>
+    <h1>Two countries,<br><em>one long table.</em></h1>
+    <p class="dek">Amsterdam to Zeeland, by train, ferry and bicycle — with a brewery in every town and a bed within walking distance of the next one.</p>
+    <div class="route"><span>Amsterdam</span><i>→</i><span>Haarlem</span><i>→</i><span>Texel</span><i>→</i><span>Bruges</span><i>→</i><span>Brussels</span><i>→</i><span>Domburg</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="timeline">
+    <div class="rail"></div>
+    
+    <section class="stop reveal opening" id="depart">
+      <div class="dot"></div>
+      <div class="stop-head"><div class="num">00</div><div><h2>Edmonton</h2><p class="where">Departure · KLM KL676</p></div></div>
+      <p class="sub">Eight hours fifty-five, nonstop, overnight</p>
+      <div class="travel"><div class="tmode">✈</div><div><b>YEG → AMS · 8 h 55</b><span>18:05 departure, 09:55 arrival. Sleep on the plane; the first beer is a lunchtime beer.</span></div></div>
+    </section>
+
+    <section class="stop reveal" id="amsterdam">
+      <div class="dot"></div>
+      <div class="stop-head">
+        <div class="num">01</div>
+        <div>
+          <h2>Amsterdam</h2>
+          <p class="where">Netherlands <span class="nights">3 nights</span></p>
+        </div>
+      </div>
+      <p class="sub">Canals, brown cafés, and the first pour</p>
+      <div class="travel"><div class="tmode">✈</div><div><b>KLM KL676 · 8 h 55 nonstop</b><span>Departs Edmonton 18:05, lands Schiphol 09:55. Train to Centraal, 17 minutes.</span></div></div>
+      <div class="gallery g6"><figure class="ph p1"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/c/c4/Amsterdam%2C_keizersgracht_177_-_WLM_2011_-_andrevanb_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled" alt="Amsterdam" data-full="https://upload.wikimedia.org/wikipedia/commons/c/c4/Amsterdam%2C_keizersgracht_177_-_WLM_2011_-_andrevanb_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"></figure><figure class="ph p2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Amsterdam_Canal_Houses_%28Unsplash%29.jpg/1920px-Amsterdam_Canal_Houses_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Amsterdam" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Amsterdam_Canal_Houses_%28Unsplash%29.jpg/1920px-Amsterdam_Canal_Houses_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p3"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg/1920px-Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Amsterdam" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg/1920px-Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p4"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Colorful_windows_and_canal_houses_at_blue_hour_with_water_reflection_in_Damrak_Amsterdam_Netherlands.jpg/1920px-Colorful_windows_and_canal_houses_at_blue_hour_with_water_reflection_in_Damrak_Amsterdam_Netherlands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Amsterdam" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Colorful_windows_and_canal_houses_at_blue_hour_with_water_reflection_in_Damrak_Amsterdam_Netherlands.jpg/1920px-Colorful_windows_and_canal_houses_at_blue_hour_with_water_reflection_in_Damrak_Amsterdam_Netherlands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Brouwerij_%27t_IJ_foto_1.JPG/1920px-Brouwerij_%27t_IJ_foto_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Amsterdam" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Brouwerij_%27t_IJ_foto_1.JPG/1920px-Brouwerij_%27t_IJ_foto_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Brouwerij_%27t_IJ_foto_2.jpg/1920px-Brouwerij_%27t_IJ_foto_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Amsterdam" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Brouwerij_%27t_IJ_foto_2.jpg/1920px-Brouwerij_%27t_IJ_foto_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure></div>
+      <p class="lede">Start where the beer culture is Dutch rather than Belgian: small tasting rooms, windmill breweries and 17th-century warehouses turned hotels.</p>
+      <div class="cols">
+        <div class="panel"><h3>Breweries &amp; bars</h3><ul class="list brew"><li><b>Brouwerij &#x27;t IJ</b><span>Windmill brewery beside De Gooyer. Tasting room opens 14:00 — go early, the terrace fills.</span></li><li><b>Brouwerij De Prael</b><span>City-centre brewery with a social mission; warm, wood-panelled tasting room.</span></li><li><b>Proeflokaal Arendsnest</b><span>150+ Dutch beers only. No Belgian list — that&#x27;s the point.</span></li><li><b>In de Wildeman</b><span>Historic tasting room, 200+ bottles, no music, no screens.</span></li></ul></div>
+        <div class="panel"><h3>Where to sleep</h3><ul class="list stay"><li><b>Hotel Estheréa</b><span>Seventeen connected canal houses on the Singel. Maximalist, plush, five minutes from Dam Square.</span></li><li><b>Pulitzer Amsterdam</b><span>Twenty-five canal houses around a courtyard garden; the quieter end of the city.</span></li></ul></div>
+      </div>
+    </section>
+
+    <section class="stop reveal" id="haarlem">
+      <div class="dot"></div>
+      <div class="stop-head">
+        <div class="num">02</div>
+        <div>
+          <h2>Haarlem</h2>
+          <p class="where">Day trip · 20 min by train </p>
+        </div>
+      </div>
+      <p class="sub">A church, a brewery, and the best little museum in the country</p>
+      <div class="travel"><div class="tmode">🚆</div><div><b>Amsterdam → Haarlem · 20 min</b><span>Intercity every ten minutes from Centraal. No booking needed.</span></div></div>
+      <div class="gallery g6"><figure class="ph p1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/2022_-_free_download_photo_of_Haarlem%3B_biking_school_kids_and_walking_people%2C_in_the_sunny_shopping_street_Grote_Houtstraat%3B_in_the_background_the_square_Grote_Markt._Street_photography_of_old_towns_by_Fons_Heijnsbroek%2C_Netherlands.tif/lossy-page1-1920px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Haarlem" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/2022_-_free_download_photo_of_Haarlem%3B_biking_school_kids_and_walking_people%2C_in_the_sunny_shopping_street_Grote_Houtstraat%3B_in_the_background_the_square_Grote_Markt._Street_photography_of_old_towns_by_Fons_Heijnsbroek%2C_Netherlands.tif/lossy-page1-1920px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Grote_Markt%2C_Haarlem.jpg/1920px-Grote_Markt%2C_Haarlem.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Haarlem" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Grote_Markt%2C_Haarlem.jpg/1920px-Grote_Markt%2C_Haarlem.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p3"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Grote_Markt_%28Haarlem%29.JPG/1920px-Grote_Markt_%28Haarlem%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Haarlem" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Grote_Markt_%28Haarlem%29.JPG/1920px-Grote_Markt_%28Haarlem%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/2015_0512_Jopenkerk.jpg/1920px-2015_0512_Jopenkerk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Haarlem" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/2015_0512_Jopenkerk.jpg/1920px-2015_0512_Jopenkerk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Artel_BV_gevestigd_in_de_voormalige_Vrijzinnig_Hervormde_Kerk._Jacobstraat_6%2C_hoek_Veste%2C_NL-HlmNHA_54032209.JPG/1920px-Artel_BV_gevestigd_in_de_voormalige_Vrijzinnig_Hervormde_Kerk._Jacobstraat_6%2C_hoek_Veste%2C_NL-HlmNHA_54032209.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Haarlem" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Artel_BV_gevestigd_in_de_voormalige_Vrijzinnig_Hervormde_Kerk._Jacobstraat_6%2C_hoek_Veste%2C_NL-HlmNHA_54032209.JPG/1920px-Artel_BV_gevestigd_in_de_voormalige_Vrijzinnig_Hervormde_Kerk._Jacobstraat_6%2C_hoek_Veste%2C_NL-HlmNHA_54032209.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p3"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Blik_over_de_Jacobsstraat_vanaf_de_parkeergarage%2C_met_de_oude_MULO_en_de_Veste-_of_Jacobskerk%2Cdie_in_2010_werd_verbouwd_tot_bierbrouwerij_en_grand_caf%C3%A9_de_Jopenkerk._NL-HlmNHA_54032249.JPG/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Haarlem" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Blik_over_de_Jacobsstraat_vanaf_de_parkeergarage%2C_met_de_oude_MULO_en_de_Veste-_of_Jacobskerk%2Cdie_in_2010_werd_verbouwd_tot_bierbrouwerij_en_grand_caf%C3%A9_de_Jopenkerk._NL-HlmNHA_54032249.JPG/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure></div>
+      <p class="lede">Fifteen minutes past Amsterdam and a different tempo entirely. Come for the Jopenkerk, stay for the Grote Markt.</p>
+      <div class="cols">
+        <div class="panel"><h3>Breweries &amp; bars</h3><ul class="list brew"><li><b>Jopenkerk</b><span>A former church converted into a brewery and café. Jopen&#x27;s core range on tap, plus seasonals.</span></li></ul></div>
+        <div class="panel"><h3>Where to sleep</h3><ul class="list stay"><li><b>Teylers Museum</b><span>Not a hotel — but the oldest museum in the Netherlands, five minutes from the station.</span></li></ul></div>
+      </div>
+    </section>
+
+    <section class="stop reveal" id="texel">
+      <div class="dot"></div>
+      <div class="stop-head">
+        <div class="num">03</div>
+        <div>
+          <h2>Texel</h2>
+          <p class="where">Netherlands <span class="nights">3 nights</span></p>
+        </div>
+      </div>
+      <p class="sub">Dunes, empty beaches, four breweries on one island</p>
+      <div class="travel"><div class="tmode">⛴</div><div><b>Amsterdam → Texel · 2 h</b><span>Train to Den Helder (1 h 20), ferry to &#x27;t Horntje (20 min), then bike or bus.</span></div></div>
+      <div class="gallery g4"><figure class="ph p1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Texel_%28the_Netherlands%29_beach%2C_equirectangular.png/1920px-Texel_%28the_Netherlands%29_beach%2C_equirectangular.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Texel" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Texel_%28the_Netherlands%29_beach%2C_equirectangular.png/1920px-Texel_%28the_Netherlands%29_beach%2C_equirectangular.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Texel_-_North_Sea_Dunes_%26_Beach_at_Eierland_Lighthouse_-_Uitkijkpost_Texel_Noord_07.jpg/1920px-Texel_-_North_Sea_Dunes_%26_Beach_at_Eierland_Lighthouse_-_Uitkijkpost_Texel_Noord_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Texel" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Texel_-_North_Sea_Dunes_%26_Beach_at_Eierland_Lighthouse_-_Uitkijkpost_Texel_Noord_07.jpg/1920px-Texel_-_North_Sea_Dunes_%26_Beach_at_Eierland_Lighthouse_-_Uitkijkpost_Texel_Noord_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p3"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Texel_-_North_Sea_Dunes_%26_Beach_at_Eierland_Lighthouse_-_Uitkijkpost_Texel_Noord_11.jpg/1920px-Texel_-_North_Sea_Dunes_%26_Beach_at_Eierland_Lighthouse_-_Uitkijkpost_Texel_Noord_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Texel" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Texel_-_North_Sea_Dunes_%26_Beach_at_Eierland_Lighthouse_-_Uitkijkpost_Texel_Noord_11.jpg/1920px-Texel_-_North_Sea_Dunes_%26_Beach_at_Eierland_Lighthouse_-_Uitkijkpost_Texel_Noord_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p4"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Texel_-_North_Sea_Dunes_%26_Beach_at_Eierland_Lighthouse_-_Uitkijkpost_Texel_Noord_13.jpg/1920px-Texel_-_North_Sea_Dunes_%26_Beach_at_Eierland_Lighthouse_-_Uitkijkpost_Texel_Noord_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Texel" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Texel_-_North_Sea_Dunes_%26_Beach_at_Eierland_Lighthouse_-_Uitkijkpost_Texel_Noord_13.jpg/1920px-Texel_-_North_Sea_Dunes_%26_Beach_at_Eierland_Lighthouse_-_Uitkijkpost_Texel_Noord_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure></div>
+      <p class="lede">The quietest coast in the Netherlands. Bike from village to village, drink at the source, and watch the sun go down over the North Sea.</p>
+      <div class="cols">
+        <div class="panel"><h3>Breweries &amp; bars</h3><ul class="list brew"><li><b>TX Brouwerij &amp; Stokerij</b><span>Oosterend. Brewery and distillery; tours Thursday and Saturday, taproom the same days.</span></li><li><b>Texelse Bierbrouwerij</b><span>Oudeschild. The island&#x27;s classic — Skuumkoppe, Springtij, and a tasting room.</span></li><li><b>Bierbrouwerij De Boei</b><span>Den Hoorn. Small, stubbornly local, tour includes the distillery next door.</span></li><li><b>Tesselaars Bierbrouwerij</b><span>Den Burg. Family brewery, forty-five minute tour, three-beer tasting.</span></li></ul></div>
+        <div class="panel"><h3>Where to sleep</h3><ul class="list stay"><li><b>Grand Hotel Opduin</b><span>On a dune in De Koog, five minutes&#x27; walk to the beach. Pool, wellness, honest Texel cooking.</span></li><li><b>Boutique Hotel Texel</b><span>De Cocksdorp. Forty-five rooms, spa, and a restaurant that takes the island seriously.</span></li></ul></div>
+      </div>
+    </section>
+
+    <section class="stop reveal" id="bruges">
+      <div class="dot"></div>
+      <div class="stop-head">
+        <div class="num">04</div>
+        <div>
+          <h2>Bruges</h2>
+          <p class="where">Belgium <span class="nights">3 nights</span></p>
+        </div>
+      </div>
+      <p class="sub">The beer capital you can walk across in twenty minutes</p>
+      <div class="travel"><div class="tmode">🚆</div><div><b>Texel → Bruges · 4 h 30</b><span>Ferry back, train via Amsterdam and Antwerp. Book the Antwerp–Bruges leg.</span></div></div>
+      <div class="gallery g6"><figure class="ph p1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_01.jpg/1920px-Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Bruges" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_01.jpg/1920px-Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_02.jpg/1920px-Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Bruges" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_02.jpg/1920px-Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p3"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_04.jpg/1920px-Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Bruges" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_04.jpg/1920px-Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p4"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_05.jpg/1920px-Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Bruges" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_05.jpg/1920px-Rozenhoedkaai_%28canal%29_and_Belfry_of_Bruges%2C_Bruges%2C_Belgium_%28Ank_Kumar%2C_Infosys_Limited%29_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Brauerei_De_Halve_Maan%2C_Br%C3%BCgge%2C_Belgien.jpg/1920px-Brauerei_De_Halve_Maan%2C_Br%C3%BCgge%2C_Belgien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Bruges" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Brauerei_De_Halve_Maan%2C_Br%C3%BCgge%2C_Belgien.jpg/1920px-Brauerei_De_Halve_Maan%2C_Br%C3%BCgge%2C_Belgien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Br%C3%BCge%2C_Bierpipeline_der_Brauerei_De_halve_Maan%2C_2019-09-28%2C_ama_fecPG.jpeg/1920px-Br%C3%BCge%2C_Bierpipeline_der_Brauerei_De_halve_Maan%2C_2019-09-28%2C_ama_fecPG.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Bruges" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Br%C3%BCge%2C_Bierpipeline_der_Brauerei_De_halve_Maan%2C_2019-09-28%2C_ama_fecPG.jpeg/1920px-Br%C3%BCge%2C_Bierpipeline_der_Brauerei_De_halve_Maan%2C_2019-09-28%2C_ama_fecPG.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure></div>
+      <p class="lede">Medieval canals, two working breweries inside the old town, and the best beer bar list in Europe.</p>
+      <div class="cols">
+        <div class="panel"><h3>Breweries &amp; bars</h3><ul class="list brew"><li><b>De Halve Maan</b><span>Family brewery since 1856. The tour ends with a Brugse Zot; there&#x27;s a 3.2 km beer pipeline under the streets.</span></li><li><b>Bourgogne des Flandres</b><span>Canal-side brewhouse in a restored malt house; short self-guided walk and a tasting.</span></li><li><b>&#x27;t Brugs Beertje</b><span>The bar. Three hundred bottles, chalkboard specials, no pretence.</span></li><li><b>De Garre</b><span>Hidden in an alley off the Markt. House tripel, one per customer, and they mean it.</span></li></ul></div>
+        <div class="panel"><h3>Where to sleep</h3><ul class="list stay"><li><b>Hotel Dukes&#x27; Palace</b><span>A former duke&#x27;s residence on the Wijngaardstraat — the grand option, five minutes from the Markt.</span></li><li><b>Grand Hotel Casselbergh</b><span>Three historic houses, a brick-vaulted breakfast room, and a quiet courtyard.</span></li></ul></div>
+      </div>
+    </section>
+
+    <section class="stop reveal" id="westvleteren">
+      <div class="dot"></div>
+      <div class="stop-head">
+        <div class="num">05</div>
+        <div>
+          <h2>Westvleteren</h2>
+          <p class="where">Day trip · 1 h 15 by car </p>
+        </div>
+      </div>
+      <p class="sub">The rarest beer in the world, poured across the road</p>
+      <div class="travel"><div class="tmode">🚗</div><div><b>Bruges → Vleteren · 1 h 15</b><span>Rent a car for the day. Add St Bernardus in Watou, twenty minutes further.</span></div></div>
+      <div class="gallery g4"><figure class="ph p1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Abdij_Sint-Sixtus_%285939653816%29.jpg/1920px-Abdij_Sint-Sixtus_%285939653816%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Westvleteren" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Abdij_Sint-Sixtus_%285939653816%29.jpg/1920px-Abdij_Sint-Sixtus_%285939653816%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Abdij_Sint-Sixtus_%285939653820%29.jpg/1920px-Abdij_Sint-Sixtus_%285939653820%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Westvleteren" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Abdij_Sint-Sixtus_%285939653820%29.jpg/1920px-Abdij_Sint-Sixtus_%285939653820%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p3"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Abdij_Sixtus_-_Vleteren.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled" alt="Westvleteren" data-full="https://upload.wikimedia.org/wikipedia/commons/0/0b/Abdij_Sixtus_-_Vleteren.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"></figure><figure class="ph p4"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Binnenzicht_Kerk_Abdij_van_Westvleteren.jpg/1920px-Binnenzicht_Kerk_Abdij_van_Westvleteren.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Westvleteren" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Binnenzicht_Kerk_Abdij_van_Westvleteren.jpg/1920px-Binnenzicht_Kerk_Abdij_van_Westvleteren.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure></div>
+      <p class="lede">The abbey brewery isn&#x27;t open to visitors, but In de Vrede opposite it is — and it&#x27;s the only place you can drink Westvleteren 12 on site.</p>
+      <div class="cols">
+        <div class="panel"><h3>Breweries &amp; bars</h3><ul class="list brew"><li><b>Sint-Sixtusabdij</b><span>Trappist monastery. The Claustrum visitor centre explains the brewing; the brewery itself stays closed.</span></li><li><b>In de Vrede</b><span>The café opposite. Westvleteren Blond, 8 and 12, plus abbey cheese and pâté.</span></li><li><b>St Bernardus</b><span>Watou. The old Westvleteren recipe, brewed commercially — taste them side by side.</span></li></ul></div>
+        <div class="panel"><h3>Where to sleep</h3><ul class="list stay"><li><b>Stay in Bruges</b><span>Keep the same room; this is a day loop, not a move.</span></li></ul></div>
+      </div>
+    </section>
+
+    <section class="stop reveal" id="brussels">
+      <div class="dot"></div>
+      <div class="stop-head">
+        <div class="num">06</div>
+        <div>
+          <h2>Brussels</h2>
+          <p class="where">Belgium <span class="nights">2 nights</span></p>
+        </div>
+      </div>
+      <p class="sub">Lambic, gueuze, and a cellar full of wild yeast</p>
+      <div class="travel"><div class="tmode">🚆</div><div><b>Bruges → Brussels · 1 h</b><span>Direct intercity, twice an hour. Drop bags and walk to the centre.</span></div></div>
+      <div class="gallery g6"><figure class="ph p1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Edificios_en_la_Grand-Place%2C_Bruselas%2C_B%C3%A9lgica%2C_2021-12-15%2C_DD_184-186_HDR.jpg/1920px-Edificios_en_la_Grand-Place%2C_Bruselas%2C_B%C3%A9lgica%2C_2021-12-15%2C_DD_184-186_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Brussels" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Edificios_en_la_Grand-Place%2C_Bruselas%2C_B%C3%A9lgica%2C_2021-12-15%2C_DD_184-186_HDR.jpg/1920px-Edificios_en_la_Grand-Place%2C_Bruselas%2C_B%C3%A9lgica%2C_2021-12-15%2C_DD_184-186_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Grand-Place%2C_Brussels_-_House_of_the_Dukes_of_Brabant_-_Upper_curved_pediment_and_stone_tympanum_detail.jpg/1920px-Grand-Place%2C_Brussels_-_House_of_the_Dukes_of_Brabant_-_Upper_curved_pediment_and_stone_tympanum_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Brussels" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Grand-Place%2C_Brussels_-_House_of_the_Dukes_of_Brabant_-_Upper_curved_pediment_and_stone_tympanum_detail.jpg/1920px-Grand-Place%2C_Brussels_-_House_of_the_Dukes_of_Brabant_-_Upper_curved_pediment_and_stone_tympanum_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p3"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Grand-Place%2C_Brussels_-_Tailors%27_Guildhall_-_Detail_of_Saint_Barbara_bust_and_gilded_mascarons.jpg/1920px-Grand-Place%2C_Brussels_-_Tailors%27_Guildhall_-_Detail_of_Saint_Barbara_bust_and_gilded_mascarons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Brussels" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Grand-Place%2C_Brussels_-_Tailors%27_Guildhall_-_Detail_of_Saint_Barbara_bust_and_gilded_mascarons.jpg/1920px-Grand-Place%2C_Brussels_-_Tailors%27_Guildhall_-_Detail_of_Saint_Barbara_bust_and_gilded_mascarons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p4"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg/1920px-Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Brussels" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg/1920px-Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Brasserie_Cantillon_01.jpg/1920px-Brasserie_Cantillon_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Brussels" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Brasserie_Cantillon_01.jpg/1920px-Brasserie_Cantillon_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Brasserie_Cantillon_02.jpg/1920px-Brasserie_Cantillon_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Brussels" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Brasserie_Cantillon_02.jpg/1920px-Brasserie_Cantillon_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure></div>
+      <p class="lede">The only city where you can tour a working lambic brewery in the morning and drink three-year-old gueuze in a cellar that evening.</p>
+      <div class="cols">
+        <div class="panel"><h3>Breweries &amp; bars</h3><ul class="list brew"><li><b>Brasserie Cantillon</b><span>Anderlecht. Spontaneous fermentation since 1900; self-guided tour and a tasting room that pours the whole range.</span></li><li><b>Brasserie de la Senne</b><span>Modern Brussels classic — Zinnebir, Taras Boulba. Taproom open weekends.</span></li><li><b>3 Fonteinen</b><span>Beersel, twenty minutes out. The lambic blender&#x27;s tasting room; the reason to take a taxi.</span></li><li><b>Moeder Lambic</b><span>Two bars, one obsession. The Fontainas room is the one to sit in.</span></li></ul></div>
+        <div class="panel"><h3>Where to sleep</h3><ul class="list stay"><li><b>Hotel Amigo</b><span>Beside the Grand-Place. The classic Brussels stay, and the location is unbeatable.</span></li><li><b>Juliana Hotel Brussels</b><span>A quieter, smaller option near the Sablon — good beds, better breakfast.</span></li></ul></div>
+      </div>
+    </section>
+
+    <section class="stop reveal" id="domburg">
+      <div class="dot"></div>
+      <div class="stop-head">
+        <div class="num">07</div>
+        <div>
+          <h2>Domburg</h2>
+          <p class="where">Zeeland, Netherlands <span class="nights">3 nights</span></p>
+        </div>
+      </div>
+      <p class="sub">Wide North Sea beach, dunes, and a brewery in Goes</p>
+      <div class="travel"><div class="tmode">🚆</div><div><b>Brussels → Domburg · 3 h</b><span>Train to Middelburg, then bus 52 or a taxi. Car is easier if you&#x27;re keeping one.</span></div></div>
+      <div class="gallery g6"><figure class="ph p1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Domburg%2C_Strand%2C_Pferde.jpg/1920px-Domburg%2C_Strand%2C_Pferde.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Domburg" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Domburg%2C_Strand%2C_Pferde.jpg/1920px-Domburg%2C_Strand%2C_Pferde.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p2"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Domburg_Strand_2007.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled" alt="Domburg" data-full="https://upload.wikimedia.org/wikipedia/commons/d/d3/Domburg_Strand_2007.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"></figure><figure class="ph p3"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Domburg_strand_-_panoramio.jpg/1920px-Domburg_strand_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Domburg" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Domburg_strand_-_panoramio.jpg/1920px-Domburg_strand_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p4"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Duinen_Strand_Domburg_P1390201.jpg/1920px-Duinen_Strand_Domburg_P1390201.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Domburg" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Duinen_Strand_Domburg_P1390201.jpg/1920px-Duinen_Strand_Domburg_P1390201.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Nollestrand%2C_Vlissingen.jpg/1920px-Nollestrand%2C_Vlissingen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Domburg" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Nollestrand%2C_Vlissingen.jpg/1920px-Nollestrand%2C_Vlissingen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure><figure class="ph p2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Zeeland_%2831720703590%29.jpg/1920px-Zeeland_%2831720703590%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Domburg" data-full="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Zeeland_%2831720703590%29.jpg/1920px-Zeeland_%2831720703590%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"></figure></div>
+      <p class="lede">The decompression at the end: empty sand for miles, a village you can cross in ten minutes, and one very good Zeeland brewery half an hour away.</p>
+      <div class="cols">
+        <div class="panel"><h3>Breweries &amp; bars</h3><ul class="list brew"><li><b>Brouwerij Emelisse</b><span>Goes. Taproom and restaurant in a former church; the white-label series is the pick.</span></li><li><b>Slot Oostende</b><span>Goes. Brewpub in a 16th-century building — Emelisse&#x27;s sibling, same kitchen.</span></li></ul></div>
+        <div class="panel"><h3>Where to sleep</h3><ul class="list stay"><li><b>Hotel Bommeljé</b><span>Boutique hotel in the centre, 200 m from the sand. Sand tones, private parking, wine bar.</span></li><li><b>Juuls Domburg</b><span>Nine rooms above a serious restaurant on the main street. Book the suite with the sea view.</span></li><li><b>Strandhotel Domburg</b><span>At the foot of the dunes. Straightforward, beachy, and right on the sand path.</span></li></ul></div>
+      </div>
+    </section>
+
+    <section class="stop reveal closing" id="home">
+      <div class="dot"></div>
+      <div class="stop-head"><div class="num">08</div><div><h2>Home</h2><p class="where">Domburg → Schiphol → Edmonton</p></div></div>
+      <p class="sub">Two trains, one plane, fourteen nights of beer</p>
+      <div class="travel"><div class="tmode">🚆</div><div><b>Domburg → Schiphol · 2 h 30</b><span>Train via Middelburg and Rotterdam. Then KLM nonstop, 8 h 55 west.</span></div></div>
+    </section>
+  </div>
+
+  <div class="outro">
+    <p><b>The shape of it:</b> three nights Amsterdam, a day in Haarlem, three on Texel, three in Bruges with a Westvleteren loop, two in Brussels, three in Domburg. Five beds, no wasted days.</p>
+    <div class="note"><b>What's not counted:</b> this is the itinerary, not a quote. September fares YEG–AMS run about C$820–1,300 return per person. Lodging and brewery tours need booking — the Westvleteren café and Cantillon both reward going early.</div>
+  </div>
+</main>
+
+<div id="lb"><button aria-label="Close">×</button><img alt=""></div>
+<script>
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.ph').forEach(f=>f.addEventListener('click',()=>{lbi.src=f.querySelector('img').dataset.full;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>
